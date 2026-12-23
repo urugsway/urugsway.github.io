@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .intro{top:0}
 /* a plain white strip above rank 8 */
 .hero::before{content:"";position:absolute;inset:0 0 auto;height:var(--top);background:#fff}
-.hero h1{height:calc(var(--s) + var(--top));background:#fff;padding:0 var(--g) calc(var(--s)*.08);display:flex;align-items:flex-end;gap:.26em;white-space:nowrap;font-size:min(calc(var(--s)*.54),calc((var(--s)*var(--w) - var(--g)*2)/10.3));font-stretch:100%;font-weight:800;line-height:1;letter-spacing:-.02em}
+.hero h1{height:calc(var(--s) + var(--top));background:#fff;padding:0 var(--g) calc(var(--s)*.08);display:flex;align-items:flex-end;gap:.26em;white-space:nowrap;font-size:min(calc(var(--s)*.66),calc((var(--s)*var(--w) - var(--g)*2)/8));font-stretch:100%;font-weight:800;line-height:1;letter-spacing:-.02em}
 .plate{background:#fff;color:var(--ink)}
 .hero p{margin:0}
 .hello{height:calc(var(--s)*2);padding:calc(var(--s)*.16) var(--g) 0;display:flex;flex-direction:column;gap:.6em}
@@ -51,7 +51,7 @@ li:nth-child(even) .row img{background:var(--d)}
 .tags{position:absolute;inset:0;pointer-events:none}
 .tag{position:absolute;left:calc(var(--s)*var(--f));bottom:calc(var(--s)*(var(--r) - 1));width:var(--s);height:var(--s);display:flex;align-items:end;justify-content:center;text-decoration:none;pointer-events:auto}
 .tag img{transform:translateY(calc(var(--c)*31%)) scale(.62);transform-origin:50% 75%;position:absolute;left:-20%;bottom:0;width:140%;height:200%;max-width:none;pointer-events:none}
-.tag span{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:max(.68rem,calc(var(--s)*.155));font-weight:650;line-height:1;padding:.32em .5em .38em;white-space:nowrap;pointer-events:auto}
+.tag span{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:max(.76rem,calc(var(--s)*.155));font-weight:650;line-height:1;text-align:center;padding:.32em .5em .38em;white-space:nowrap;pointer-events:auto}
 .tag[data-tag=contact] img{filter:brightness(2.6)}
 .tag.on span,.tag:hover span{background:#fff;color:var(--ink)}
 .tag em{font-style:normal;white-space:pre}
@@ -213,10 +213,11 @@ article>.scroll table:not(.num) :is(tbody,tr,td){display:block}article>.scroll t
 .home main{--s:calc(100cqw/8);--pad:clamp(1.25rem,6vw,6rem);overflow:clip;background:var(--ink)}
 .hero{height:auto;font-size:1.02rem;line-height:1.45;display:flex;flex-direction:column}.hero::before{display:none}
 .intro{display:contents}.intro,.puzzle{position:static;width:auto}
-.hero h1{height:auto;padding:1.3rem var(--pad) 0;font-size:min(calc(var(--s)*.68),4rem)}
+.hero h1{height:auto;padding:1.3rem var(--pad) 0;font-size:min(calc(var(--s)*.98),4.4rem)}
 .hello{height:auto;padding:1.1rem var(--pad) .8rem;gap:.7rem}.hello .lead{font-size:1.6rem}
-.hero{background:#fff}.stage{order:1;position:relative;margin-bottom:calc(var(--s)*.32);width:100%;flex:none;background:linear-gradient(#fff,#fff) 0 0/100% var(--top) no-repeat,conic-gradient(var(--d) 25%,var(--l) 0 50%,var(--d) 0 75%,var(--l) 0) 0 100%/calc(var(--s)*2) calc(var(--s)*2)}
-.tag span{font-size:min(.64rem,calc(var(--s)*.205));padding:.3em .3em .35em}.tag em{display:none}
+.hero{background:#fff}.stage{order:1;position:relative;margin-bottom:max(1.35rem,calc(var(--s)*.32));width:100%;flex:none;background:linear-gradient(#fff,#fff) 0 0/100% var(--top) no-repeat,conic-gradient(var(--d) 25%,var(--l) 0 50%,var(--d) 0 75%,var(--l) 0) 0 100%/calc(var(--s)*2) calc(var(--s)*2)}
+/* phones: never under 11px, full names, long ones on two lines; Contact stays inside the right edge */
+.tag span{font-size:clamp(.69rem,calc(var(--s)*.255),.95rem);padding:.28em .32em .34em}.tag:is([data-tag=upload-tool],[data-tag=chess-app]) em{display:block}.tag[data-tag=contact] span{left:auto;right:0;transform:none}
 .puzzle{order:2;height:auto}.puzzle p{padding:1rem 1rem 1rem var(--pad)}.puzzle button{width:calc(var(--s)*2.5);padding:1rem .6rem}
 .rows{order:3}.row{font-size:1em;height:auto;min-height:5.6rem;gap:.9rem;padding:.5rem var(--pad);line-height:1.35}.row img{--t:4.2rem;margin:0}
 .home section.about,.home section.contact{padding:0;display:block}
@@ -232,7 +233,7 @@ article>.scroll table:not(.num) :is(tbody,tr,td){display:block}article>.scroll t
 }
 @media(min-width:38.01rem) and (max-width:60rem),(min-width:38.01rem) and (max-height:33rem),(min-width:38.01rem) and (max-width:66rem) and (orientation:portrait){
 .hero{font-size:1.2rem}.hello .lead{font-size:1.9rem}
-.tag span{font-size:min(1rem,calc(var(--s)*.155))}.tag em{display:inline}
+.tag span{font-size:min(1rem,calc(var(--s)*.155));padding:.32em .5em .38em}.tag:is([data-tag=upload-tool],[data-tag=chess-app]) em{display:inline}.tag[data-tag=contact] span{left:50%;right:auto;transform:translateX(-50%)}
 .puzzle p{padding-block:1.4rem}.puzzle button{width:calc(var(--s)*2)}
 .rows{display:grid;grid-template-columns:1fr 1fr}.row{height:100%;min-height:7rem;padding:.8rem 1rem .8rem var(--pad);gap:1rem}.row img{--t:4.8rem}
 li:nth-child(4n+3) .row{background:#fff;color:var(--ink)}li:nth-child(4n) .row{background:var(--ink);color:#fff}li:nth-child(4n+3) .row img{background:var(--d)}li:nth-child(4n) .row img{background:#8f8f8f}
@@ -245,3 +246,4 @@ li:nth-child(even) .row{padding-left:1.6rem}
 @media(min-width:38.01rem) and (max-width:60rem),(min-width:38.01rem) and (max-width:66rem) and (orientation:portrait){.cover{grid-template-columns:minmax(0,1fr) 29.66cqw}.cover img{margin-bottom:calc(var(--q)*.3)}}
 @media(max-width:38rem){.top{--k:8}.cover img{width:calc(var(--q)*4);margin-right:calc(var(--q)*-.5 - var(--in))}.play .ask[aria-live]{min-height:2.7em}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:22rem){.coords{display:none}}
