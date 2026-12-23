@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One app instead of a folder of scripts | Guruprasad Joshi</title>
+<meta name="description" content="A case study: an internal ticket upload tool that cut processing time by about 80%.">
+<meta property="og:title" content="One app instead of a folder of scripts | Guruprasad Joshi">
+<meta property="og:description" content="A case study: an internal ticket upload tool that cut processing time by about 80%.">
+<meta property="og:image" content="https://urugsway.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="case upload-tool">
+<header class="top">
+<nav><a href="index.html">Back to the board</a></nav>
+<div class="cover"><div><h1>One app instead of a folder of scripts</h1><p>I built a tool that cut the time to process and upload batches of ticket PDFs by about 80%. My whole operations team now uses it.</p></div><img src="assets/bishop-c.png" alt="" width="450" height="550"></div>
+</header>
+<main class="body">
+<dl class="facts"><div><dt>Type</dt><dd>Internal tool</dd></div><div><dt>My part</dt><dd>I found the problem, set the requirements, made the product decisions, tested with real batches and ran the rollout.</dd></div><div><dt>Built with</dt><dd>Claude Code</dd></div></dl>
+<article><figure class="bars"><div class="b"><span>Before</span><div><i style="--w:82.0%"></i><b>100%</b></div></div><div class="b hot"><span>With the tool</span><div><i style="--w:16.4%"></i><b>~20%</b></div></div><figcaption>Time to process a batch of ticket PDFs, upload them to cloud storage and load them into our system.</figcaption></figure><h2>The problem</h2>
+<p>Loading pre-purchased tickets into our system meant pulling the details out of ticket PDFs with a read script, then sending them to cloud storage with an upload script. It was slow, and someone had to run each step by hand for every supplier.</p>
+<p>I combined all of it in one desktop app, so it’s easier and takes far less manual work.</p>
+<h2>The cause</h2>
+<p>Nothing was shared between suppliers or between steps. Every supplier formats documents differently, so each one needed its own script. If the network dropped partway through a long run, someone had to work out what had gone through.</p>
+<h2>What it does</h2>
+<ol class="steps"><li><strong>Learn</strong>You click where each field sits on a sample document, once per supplier.</li><li><strong>Read</strong>The app reads a whole folder, QR codes and barcodes included.</li><li><strong>Check</strong>It blocks on empty values, duplicates and bad dates, then shows a preview before you upload.</li></ol>
+<div class="play" id="teach">
+<p class="ask" aria-live="polite">Teach the app this ticket. Click the date.</p>
+<div class="ticket"><div><button type="button" data-f="date"><i>Date</i>14 Mar 2027</button><button type="button" data-f="time"><i>Entry time</i>10:30</button><button type="button" data-f="ref"><i>Ticket number</i>T-4401</button></div><button type="button" class="code" data-f="code" aria-label="Barcode"></button></div>
+<button class="act" type="button" disabled>Read the whole folder</button>
+<div class="scroll"><table><thead><tr><th>File</th><th>Date</th><th>Entry</th><th>Ticket</th><th>Check</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Made-up tickets, and simpler than the real app.</p>
+</div>
+<h2>What I chose to build</h2><div class="scroll"><table><thead><tr><th>Option</th><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Teach-once supplier templates</td><td>Built</td><td>Replaces one script per supplier</td></tr><tr><td>Resumable uploads</td><td>Built</td><td>A dropped connection no longer means starting over or creating duplicates</td></tr><tr><td>Checks before upload</td><td>Built</td><td>Catches errors before they need rework</td></tr><tr><td>Automatic data clean-up</td><td>Changed to a prompt</td><td>Edits to real ticket data were too risky</td></tr><tr><td>Shared template folder</td><td>Rejected</td><td>Personal templates with import and export need less upkeep</td></tr><tr><td>Text recognition for scans</td><td>Postponed</td><td>No current supplier needed it</td></tr></tbody></table></div><h2>What got better</h2>
+<ul class="steps"><li><strong>Faster uploads</strong>A batch takes about 80% less time from start to finish.</li><li><strong>Fewer errors</strong>Empty values, duplicates and bad dates get caught before anything is uploaded.</li><li><strong>Less manual work</strong>One app does what used to take two or three scripts, run by hand for each supplier.</li></ul></article>
+</main>
+<a class="next flipkart" href="flipkart.html"><span>Next piece<strong>Flipkart truck checks</strong></span><img src="assets/rook-c.png" alt="" width="180" height="220" loading="lazy"></a>
+<script>
+(()=>{const d=document.getElementById('teach'),ask=d.querySelector('.ask'),go=d.querySelector('.act'),tb=d.querySelector('tbody'),tk=d.querySelector('.ticket'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=[['date','the date'],['time','the entry time'],['ref','the ticket number'],['code','the barcode']],R=[['14 Mar 2027','10:30','T-4401','Ready'],['14 Mar 2027','10:30','T-4402','Ready'],['31 Feb 2027','11:00','T-4403','Bad date'],['14 Mar 2027','11:00','T-4404','Ready'],['14 Mar 2027','10:30','T-4402','Duplicate'],['14 Mar 2027','','T-4406','Empty time']];
+let n=0,run=0;const blank=()=>{tb.innerHTML=R.map((r,i)=>'<tr><td>'+(i+1)+'.pdf</td><td></td><td></td><td></td><td></td></tr>').join('');};
+const reset=()=>{run++;n=0;blank();tk.querySelectorAll('button').forEach(b=>b.classList.remove('got'));go.disabled=true;go.textContent='Read the whole folder';ask.textContent='Teach the app this ticket. Click '+F[0][1]+'.';};
+tk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||n>3)return;if(b.dataset.f!==F[n][0]){ask.textContent='Not that one. Click '+F[n][1]+'.';return;}
+b.classList.add('got');n++;if(n<4)ask.textContent='Got it. Now click '+F[n][1]+'.';else{ask.textContent='Learned. It never has to be taught this supplier again.';go.disabled=false;}});
+go.addEventListener('click',async()=>{if(go.textContent==='Start again'){reset();tk.querySelector('button').focus();return;}go.textContent='Start again';const me=++run;
+for(let i=0;i<R.length;i++){if(!calm)await new Promise(r=>setTimeout(r,170));if(me!==run)return;const c=tb.rows[i].cells;R[i].forEach((x,k)=>c[k+1].textContent=x||'Missing');if(R[i][3]!=='Ready')tb.rows[i].className='bad';}
+ask.textContent='3 tickets are ready to upload. 3 are blocked until someone fixes them.';});reset();})();
+</script>
+</body>
+</html>

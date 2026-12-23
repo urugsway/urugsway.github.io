@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many UPI payments happen in India each day? | Guruprasad Joshi</title>
+<meta name="description" content="A guesstimate of daily UPI payments in India, checked against the real figure.">
+<meta property="og:title" content="How many UPI payments happen in India each day? | Guruprasad Joshi">
+<meta property="og:description" content="A guesstimate of daily UPI payments in India, checked against the real figure.">
+<meta property="og:image" content="https://urugsway.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="case upi">
+<header class="top">
+<nav><a href="index.html">Back to the board</a></nav>
+<div class="cover"><div><h1>How many UPI payments happen in India each day?</h1><p>I guessed 750 million using a few assumptions and some multiplication. The real number was 824 million, so I was 9% low.</p></div><img src="assets/pawn-c.png" alt="" width="450" height="550"></div>
+</header>
+<main class="body">
+<dl class="facts"><div><dt>Type</dt><dd>Guesstimate</dd></div><div><dt>Date</dt><dd>December 2026</dd></div><div><dt>Assumptions</dt><dd>The adoption and frequency figures are mine.</dd></div><div><dt>Actual figure</dt><dd><a href="https://theopenpress.in/article/upi-transactions-november-24-72-billion-daily-average-record-824-million">NPCI, via The Open Press</a></dd></div><div><dt>Full write-up</dt><dd><a href="assets/upi-guesstimate.pdf">Read the original (PDF)</a></dd></div></dl>
+<article><h2>What I counted</h2>
+<p>Successful payments on an average day, to people and to merchants. Each one counts once, from the payer’s side.</p>
+<h2>How I broke it down</h2>
+<p>Payments are users times payments per user. I split urban and rural, because both numbers differ. India has about 1.1 billion people aged 15 or over, and roughly 35% of them live in urban areas.</p>
+<div class="scroll"><table class="num sums"><thead><tr><th></th><th>Urban</th><th>Rural</th></tr></thead><tbody><tr><td>Adults</td><td>385 million</td><td>715 million</td></tr><tr><td>Use UPI</td><td>65%</td><td>35%</td></tr><tr><td>Users</td><td>250 million</td><td>250 million</td></tr><tr><td>Payments per user a day</td><td>2.0</td><td>0.8</td></tr><tr><td>Payments a day</td><td>500 million</td><td>200 million</td></tr></tbody></table></div>
+<p>That adds up to 700 million a day.</p>
+<h2>Checking it from the other side</h2>
+<p>I assumed 60 million merchants take 8 UPI payments a day each, which is 480 million. If merchants receive 60% of all payments, the total is 800 million.</p>
+<p>The two methods land close together, so I settled on about 750 million, and likely between 600 and 900 million.</p>
+<h2>The number that matters most</h2>
+<p>How often urban users pay is the input I’d verify first. At 2.5 payments a day instead of 2, the total rises by 125 million.</p>
+<div class="play" id="freq">
+<p class="ask"><label for="freq-r">How many UPI payments does an urban user make in a day?</label></p>
+<div class="dial"><input id="freq-r" type="range" min="1" max="3" step="0.1" value="2"><output for="freq-r"></output></div>
+<div class="bars"><div class="b me"><span>My estimate</span><div><i></i><b></b></div></div><div class="b real"><span>Actual</span><div><i style="--w:54.9%"></i><b>824M</b></div></div></div>
+<p class="note">Payments a day, in millions, from the user side only. Rural payments stay at 200 million. The actual figure is the daily average for November 2026.</p>
+</div>
+<p><a class="btn" href="assets/upi-guesstimate.pdf">Read the full write-up (PDF, 2 pages)</a></p></article>
+</main>
+<a class="next substack" href="substack.html"><span>Next piece<strong>Substack teardown</strong></span><img src="assets/queen-c.png" alt="" width="180" height="220" loading="lazy"></a>
+<script>
+(()=>{const d=document.getElementById('freq'),r=d.querySelector('input'),o=d.querySelector('output'),bar=d.querySelector('.me i'),n=d.querySelector('.me b');
+const show=()=>{const v=+r.value,t=Math.round(250*v+200);o.textContent=v.toFixed(1);bar.style.setProperty('--w',(t/15).toFixed(1)+'%');n.textContent=t+'M';r.setAttribute('aria-valuetext',v.toFixed(1)+' payments a day, '+t+' million in total');};r.addEventListener('input',show);show();})();
+</script>
+</body>
+</html>

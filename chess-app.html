@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A chess app that tells me what I missed | Guruprasad Joshi</title>
+<meta name="description" content="A personal app that explains my chess mistakes and turns them into a few questions to ask before every move.">
+<meta property="og:title" content="A chess app that tells me what I missed | Guruprasad Joshi">
+<meta property="og:description" content="A personal app that explains my chess mistakes and turns them into a few questions to ask before every move.">
+<meta property="og:image" content="https://urugsway.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="case chess-app">
+<header class="top">
+<nav><a href="index.html">Back to the board</a></nav>
+<div class="cover"><div><h1>A chess app that tells me what I missed</h1><p>I play rapid chess on Lichess and wanted to stop repeating the same mistakes. So I built an app that learns from my own games.</p></div><img src="assets/pawn-c.png" alt="" width="450" height="550"></div>
+</header>
+<main class="body">
+<dl class="facts"><div><dt>Type</dt><dd>Personal tool</dd></div><div><dt>User</dt><dd>Me, a Lichess rapid player rated about 1400</dd></div><div><dt>Works with</dt><dd>Lichess games and the Stockfish engine</dd></div></dl>
+<article><h2>The problem</h2>
+<p>A label like “blunder” tells me a move was bad. It doesn’t tell me what I failed to look at before playing it. And I review after the game, but the mistake happens during it. Unless a review changes what I check before I move, I can understand a mistake and still repeat it.</p>
+<h2>What it does</h2>
+<ol class="steps"><li><strong>Collect</strong>It downloads my new games from Lichess and checks every move.</li><li><strong>Explain</strong>For each mistake, it says why the move was wrong and what I missed.</li><li><strong>Practise</strong>It finds my most common mistakes and turns my own games into puzzles.</li></ol>
+<h2>From mistake to habit</h2>
+<p>Other tools already explain mistakes. I wanted the next step: a few questions, short enough to remember, that I can ask before every move.</p>
+<div class="play" id="habit">
+<p class="ask" id="habit-q">What went wrong in the game?</p>
+<div class="picks" role="group" aria-labelledby="habit-q"></div>
+<div class="reader" aria-live="polite"><p>What I ask myself next time</p><strong></strong></div>
+<p class="note">These are the app’s own questions, shortened a little.</p>
+</div>
+<h2>What I chose to build</h2><div class="scroll"><table><thead><tr><th>Option</th><th>Decision</th><th>Why</th></tr></thead><tbody><tr><td>Explain why a move was a mistake</td><td>Built first</td><td>Everything else depends on it</td></tr><tr><td>A short checklist</td><td>Built</td><td>It changes what I check before I move</td></tr><tr><td>Review any past game</td><td>Built</td><td>I can go back to any game I have played</td></tr><tr><td>An engine trained to play like humans</td><td>Parked</td><td>The explanations need to work first</td></tr><tr><td>Generic drills</td><td>Left out</td><td>They aren’t based on my mistakes</td></tr></tbody></table></div>
+<h2>Playing fair</h2>
+<p><a href="https://lichess.org/page/fair-play">Lichess bans outside help</a> during a live game. The app stays closed while I play, and I work from memory.</p>
+<h2>Does it work?</h2>
+<p>I don’t know yet. Rating moves slowly, so I’ll watch blunders per game instead. Before each session I’d flip a coin to decide whether I go over the checklist first, then compare the two groups of games.</p></article>
+</main>
+<a class="next upi" href="upi.html"><span>Next piece<strong>UPI guesstimate</strong></span><img src="assets/pawn-c.png" alt="" width="180" height="220" loading="lazy"></a>
+<script>
+(()=>{const Q=[['I ignored a threat','What is my opponent threatening right now?'],['I missed a win','Do I have a check, capture or threat that wins something?'],['I moved to a bad square','Is the square safe, what was the piece guarding, and what line does it open?'],['I walked into a tactic','After my move, what checks, captures and attacks does my opponent have?'],['I lost a trade','How many attackers and defenders are there, and who is left standing at the end?']];
+const d=document.getElementById('habit'),g=d.querySelector('.picks'),out=d.querySelector('strong');g.innerHTML=Q.map(q=>'<button type="button">'+q[0]+'</button>').join('');const B=[...g.children];
+const show=i=>{B.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));out.textContent=Q[i][1];};B.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);})();
+</script>
+</body>
+</html>

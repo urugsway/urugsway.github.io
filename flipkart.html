@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A truck-check app that had to be simple | Guruprasad Joshi</title>
+<meta name="description" content="A no-code app that ground staff across a last-mile delivery network used to record how trucks arrived.">
+<meta property="og:title" content="A truck-check app that had to be simple | Guruprasad Joshi">
+<meta property="og:description" content="A no-code app that ground staff across a last-mile delivery network used to record how trucks arrived.">
+<meta property="og:image" content="https://urugsway.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="case flipkart">
+<header class="top">
+<nav><a href="index.html">Back to the board</a></nav>
+<div class="cover"><div><h1>A truck-check app that had to be simple</h1><p>Ground staff across the last-mile delivery network used it to record how each truck arrived.</p></div><img src="assets/rook-c.png" alt="" width="450" height="550"></div>
+</header>
+<main class="body">
+<dl class="facts"><div><dt>Type</dt><dd>Internal tool, built at Flipkart</dd></div><div><dt>Built with</dt><dd>AppSheet, with no code</dd></div><div><dt>Users</dt><dd>On-ground staff across the last-mile network</dd></div></dl>
+<article><h2>The problem</h2>
+<p>Trucks reach a last-mile hub from a mother hub or central distribution centre. If a product turned out to be damaged, we needed to know what state the load was in when it arrived.</p>
+<h2>What I built</h2>
+<p>I made an AppSheet app to record how shipments were loaded when each truck came in, with photos, and a report to look them up later.</p>
+<ol class="steps"><li><strong>Record</strong>Hub staff note how the truck was loaded.</li><li><strong>Photograph</strong>They take pictures of the load and any damaged products.</li><li><strong>Look up</strong>Anyone checking a damage case searches the order ID and sees the photos.</li></ol>
+<div class="play" id="truck">
+<p class="ask" aria-live="polite">A truck just arrived. Tap any box that looks damaged.</p>
+<div class="lorry"><div class="load" role="group" aria-label="Boxes in the truck"></div><div class="cab" aria-hidden="true"></div></div>
+<button class="act" type="button">Take the photo</button>
+<div class="find" hidden><label for="order">A customer says their order is damaged. Look it up:</label><select id="order"></select><div class="found" aria-live="polite"></div></div>
+<p class="note">Made-up orders, and simpler than the real app.</p>
+</div>
+<h2>What shaped the design</h2>
+<p>The people using it were unloading trucks, so the app had to be very simple to use and quick to pick up.</p>
+<p>The photos were stored in Google Drive, and anyone could find them by searching the order ID.</p></article>
+</main>
+<a class="next chess-app" href="chess-app.html"><span>Next piece<strong>Chess app</strong></span><img src="assets/pawn-c.png" alt="" width="180" height="220" loading="lazy"></a>
+<script>
+(()=>{const d=document.getElementById('truck'),load=d.querySelector('.load'),ask=d.querySelector('.ask'),go=d.querySelector('.act'),find=d.querySelector('.find'),sel=d.querySelector('select'),out=d.querySelector('.found');
+const N=[...Array(15)].map((_,i)=>101+i);load.innerHTML=N.map(n=>'<button type="button" aria-pressed="false" aria-label="Order '+n+'">'+n+'</button>').join('');sel.innerHTML=N.map(n=>'<option>'+n+'</option>').join('');
+const B=[...load.children],bad=()=>B.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>+b.textContent);let shot=null;
+load.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||shot)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const k=bad().length;ask.textContent=k?k+(k===1?' box':' boxes')+' marked as damaged. Now take the photo.':'Tap any box that looks damaged.';});
+const look=()=>{const n=+sel.value,x=shot.includes(n);out.innerHTML='<div class="photo" aria-hidden="true">'+N.map(m=>'<i class="'+(shot.includes(m)?'x ':'')+(m===n?'me':'')+'"></i>').join('')+'</div><p><strong>'+(x?'It was already damaged when the truck arrived.':'It looked fine when the truck arrived.')+'</strong>'+(x?'The photo shows it, so the damage happened before this hub.':'The photo shows it, so the damage happened later.')+'</p>';};
+go.addEventListener('click',()=>{if(shot){shot=null;find.hidden=true;B.forEach(b=>b.setAttribute('aria-pressed',false));go.textContent='Take the photo';ask.textContent='A truck just arrived. Tap any box that looks damaged.';load.parentNode.classList.remove('snap');return;}
+shot=bad();load.parentNode.classList.add('snap');go.textContent='Bring in another truck';ask.textContent='Photo saved with the load.';sel.value=shot[0]||103;find.hidden=false;look();});sel.addEventListener('change',look);})();
+</script>
+</body>
+</html>

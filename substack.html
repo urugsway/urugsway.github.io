@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helping new Substack writers reach their first 100 subscribers | Guruprasad Joshi</title>
+<meta name="description" content="A product teardown of Substack: why new writers stall, and an idea called New Voices.">
+<meta property="og:title" content="Helping new Substack writers reach their first 100 subscribers | Guruprasad Joshi">
+<meta property="og:description" content="A product teardown of Substack: why new writers stall, and an idea called New Voices.">
+<meta property="og:image" content="https://urugsway.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="case substack">
+<header class="top">
+<nav><a href="index.html">Back to the board</a></nav>
+<div class="cover"><div><h1>Helping new Substack writers reach their first 100 subscribers</h1><p>Substack earns when its writers do, and many stall before they have an audience.</p></div><img src="assets/queen-c.png" alt="" width="450" height="550"></div>
+</header>
+<main class="body">
+<dl class="facts"><div><dt>Type</dt><dd>Product teardown</dd></div><div><dt>Date</dt><dd>December 2026</dd></div><div><dt>Evidence</dt><dd>Desk research from public sources. I haven’t interviewed writers yet.</dd></div><div><dt>Assumptions</dt><dd>The RICE inputs, baselines and thresholds are mine.</dd></div><div><dt>Full deck</dt><dd><a href="assets/substack-product-teardown.pdf">Read all 17 slides (PDF)</a></dd></div></dl>
+<article><h2>The problem</h2>
+<p>Substack keeps 10% of what writers earn, but only 5 to 20% of publications earn anything. Most new writers stall before they have enough readers to charge.</p>
+<h2>Why they stall</h2>
+<p>You need an audience to grow one. Half of new subscriptions come through Substack’s own network, and new writers aren’t in it yet. Another writer has to recommend you first, and with almost no subscribers you have nothing to offer in a swap.</p>
+<p>Substack launched Creator Match in August 2026, which suggests similar-sized writers to message. That still leaves a new writer pitching strangers.</p>
+<h2>The idea: New Voices</h2>
+<p>An established writer gives one of their recommendation slots to a new writer on the same topic. The new writer doesn’t need an audience or a pitch.</p>
+<ol class="steps"><li><strong>Opt in</strong>An established writer agrees to give up one slot.</li><li><strong>Match</strong>Substack fills it with a new writer on the same topic.</li><li><strong>Subscribe</strong>Readers who sign up see the new writer, clearly labelled.</li></ol>
+<div class="play" id="slots">
+<p class="ask" id="slots-q">You’re an established writer. What do you write about?</p>
+<div class="chips" role="group" aria-labelledby="slots-q"><button type="button" data-t="food" aria-pressed="true">Food</button><button type="button" data-t="money" aria-pressed="false">Money</button><button type="button" data-t="chess" aria-pressed="false">Chess</button></div>
+<div class="slots"><div><img src="assets/bishop.png" alt=""><span></span></div><div><img src="assets/rook.png" alt=""><span></span></div><div class="open"><img src="assets/pawn.png" alt=""><span></span></div></div>
+<button class="act" type="button" aria-pressed="false">Give the empty slot to a new writer</button>
+<div class="reader" aria-live="polite"><p>What your next subscriber sees</p><ul></ul></div>
+<p class="note">Made-up writers. The pawn is the new one.</p>
+</div>
+<h2>What I’d build first</h2><div class="scroll"><table class=num><thead><tr><th>Option</th><th>RICE score</th></tr></thead><tbody><tr><td>New Voices</td><td>150</td></tr><tr><td>Growth playbook</td><td>100</td></tr><tr><td>Creator collabs</td><td>50</td></tr><tr><td>AI writing assistant</td><td>31</td></tr></tbody></table></div><p>I dropped the AI assistant because new writers have a cold-start problem, and better writing won’t fix that.</p>
+<h2>How I’d measure it</h2>
+<p>The main metric is the share of new writers who reach 100 subscribers within 90 days of their first post. I’d stop if the share of readers who finish subscribing drops by more than 1%, or if the other recommended writers lose more than 2% of their new subscribers.</p>
+<h2>The experiment</h2>
+<p>I’d start with interviews and a fake-door test, before building anything, to see whether established writers would opt in at all. If they do, I’d run an A/B test sized to detect a rise from 10% to 13%, and decide at day 90.</p>
+<h2>What could go wrong</h2>
+<p>Established writers risk their readers’ trust, so it’s opt-in with one slot. One writer’s data also suggests that mutual recommendations bring far more subscribers than one-way ones, and New Voices is one-way. I’d stop if acceptance stays under 2%.</p>
+<p><a class="btn" href="assets/substack-product-teardown.pdf">Read the full deck (PDF, 17 slides)</a></p></article>
+</main>
+<a class="next cred" href="cred.html"><span>Next piece<strong>CRED teardown</strong></span><img src="assets/knight-c.png" alt="" width="180" height="220" loading="lazy"></a>
+<script>
+(()=>{const W={food:['Weeknight Suppers','The Spice Drawer','First Loaf'],money:['Plain Budgets','The Slow Investor','My First Payslip'],chess:['Endgame Notes','The Opening Shelf','Learning at Thirty']};
+const d=document.getElementById('slots'),go=d.querySelector('.act'),cells=[...d.querySelectorAll('.slots>div')],ul=d.querySelector('ul');let t='food',on=false;
+const show=()=>{const w=W[t];cells.forEach((c,i)=>c.lastChild.textContent=i<2||on?w[i]:'Empty slot');cells[2].classList.toggle('open',!on);
+go.textContent=on?'Take the slot back':'Give the empty slot to a new writer';go.setAttribute('aria-pressed',on);
+ul.innerHTML=w.slice(0,on?3:2).map((x,i)=>'<li><span>'+x+'</span>'+(i===2?'<b>New voice</b>':'')+'</li>').join('');
+d.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));};
+d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===go)on=!on;else t=b.dataset.t;show();});show();})();
+</script>
+</body>
+</html>

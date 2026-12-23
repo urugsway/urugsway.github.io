@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRED is adding users faster than it’s adding revenue | Guruprasad Joshi</title>
+<meta name="description" content="A product teardown of CRED: why users grew 11% while revenue grew 4%, and one idea to fix it.">
+<meta property="og:title" content="CRED is adding users faster than it's adding revenue | Guruprasad Joshi">
+<meta property="og:description" content="A product teardown of CRED: why users grew 11% while revenue grew 4%, and one idea to fix it.">
+<meta property="og:image" content="https://urugsway.github.io/assets/share.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="case cred">
+<header class="top">
+<nav><a href="index.html">Back to the board</a></nav>
+<div class="cover"><div><h1>CRED is adding users faster than it’s adding revenue</h1><p>I looked at why, and worked out one way to earn more from the members it already has.</p></div><img src="assets/knight-c.png" alt="" width="450" height="550"></div>
+</header>
+<main class="body">
+<dl class="facts"><div><dt>Type</dt><dd>Product teardown</dd></div><div><dt>Date</dt><dd>December 2026</dd></div><div><dt>Evidence</dt><dd>Public sources only. I have no link to CRED and no access to its internal data or the live app.</dd></div><div><dt>Full deck</dt><dd><a href="assets/cred-product-teardown.pdf">Read all 16 slides (PDF)</a></dd></div></dl>
+<article><h2>The problem</h2>
+<p>From FY25 to FY26, monthly users grew 11% and operating revenue grew 4%. By my calculation, revenue per monthly user fell about 6%, from ₹2,171 to ₹2,033. CRED’s own figures are about ₹2,000 for FY25 and over ₹2,000 for FY26, so they don’t show that drop.</p><figure class="bars"><div class="b"><span>Monthly users</span><div><i style="--w:82.0%"></i><b>11%</b></div></div><div class="b hot"><span>Revenue</span><div><i style="--w:29.8%"></i><b>4%</b></div></div><figcaption>Growth from FY25 to FY26. Source: Business Standard, December 2026.</figcaption></figure><h2>The likely cause</h2>
+<p>People open CRED for card bills and UPI, which I think earn it very little. Loans and insurance earn more. Rent payments on credit cards also ended midway through the year and lending slowed, but a product team can’t do much about either. I’d need cohort data to confirm that new users stay in the products that earn little.</p>
+<h2>Who I’d build for</h2>
+<p>Households with two vehicles. Their insurance comes up every year on a known date.</p>
+<p>CRED Garage tracked 1.1 crore vehicles in July 2025 and had insured a little over 10 lakh to date. It already sends reminders, so I think people don’t trust the quote. I only have one public LinkedIn post to back that up, so I’d interview eight members before building.</p>
+<h2>What I’d build first</h2><div class="scroll"><table class=num><thead><tr><th>Option</th><th>RICE score</th></tr></thead><tbody><tr><td>Like-for-like insurance renewal</td><td>4.4</td></tr><tr><td>Loan offer when a card bill is due</td><td>3.5</td></tr><tr><td>Coins with a clear rupee value</td><td>2.8</td></tr><tr><td>Home screen ordered by need</td><td>1.3</td></tr><tr><td>Payday investing prompt</td><td>0.9</td></tr></tbody></table></div><p>I estimated every input. The loan offer wins if I raise its confidence from 50% to above 63%. I’d still do renewal first, because nudging people to borrow can hurt them.</p>
+<h2>The idea: Renewal Match</h2>
+<p>It reads your current policy, shows what each quote would add or remove, and holds the price for 24 hours. Pick a quote to see how that would work.</p>
+<div class="demo" id="demo"><div class="pick" role="group" aria-label="Choose a quote"><button type="button" aria-pressed="true" data-q="a">Quote A<strong>₹9,400</strong></button><button type="button" aria-pressed="false" data-q="b">Quote B<strong>₹10,600</strong></button></div>
+<div class="out" aria-live="polite"></div><p class="note">Made-up example. Your policy today costs ₹11,200 and has zero depreciation cover but no engine protection.</p></div>
+<p>I estimate about ₹19 crore a year at full rollout, with a range of ₹5 crore to ₹59 crore. That’s small for CRED.</p>
+<h2>How I’d measure it</h2>
+<p>The main metric is the share of members with a car due who renew on CRED before expiry. I’d stop if AI misreads the cover on more than 1% of policies, or if the price changes after the hold on more than 2% of payments. I’d also watch for a rise in complaints or a fall in card bills paid.</p>
+<h2>The experiment</h2>
+<p>I’d run three groups of about 6,800 members for about six weeks: today’s Garage, Match, and Match with the price hold. I’d ship if on-time renewals rise by 1.5 points and no guardrail breaks.</p>
+<h2>What I’m giving up</h2>
+<p>Lending could earn more. Some people also won’t buy once they see what cover they’d lose. I’d change course if fewer than four of the seven insurers agreed to hold a price.</p>
+<p><a class="btn" href="assets/cred-product-teardown.pdf">Read the full deck (PDF, 16 slides)</a></p></article>
+</main>
+<a class="next upload-tool" href="upload-tool.html"><span>Next piece<strong>Ticket upload tool</strong></span><img src="assets/bishop-c.png" alt="" width="180" height="220" loading="lazy"></a>
+<script>
+(()=>{const Q={a:['₹1,800 cheaper',[['Zero depreciation cover',"You'd lose this",'lose'],['Engine protection','No change','']]],b:['₹600 cheaper',[['Zero depreciation cover','No change',''],['Engine protection',"You'd gain this",'gain']]]};
+const d=document.getElementById('demo'),o=d.querySelector('.out');
+const show=k=>{const [p,c]=Q[k];o.innerHTML='<p class="price">'+p+' than today</p><ul>'+c.map(x=>'<li class="'+x[2]+'"><span>'+x[0]+'</span><strong>'+x[1]+'</strong></li>').join('')+'</ul>';d.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===k));};
+d.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.q);});show('a');})();
+</script>
+</body>
+</html>
